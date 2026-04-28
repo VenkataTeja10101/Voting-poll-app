@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PollWave — Live Voting</title>
+    <link rel="stylesheet" href="./style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="noise"></div>
+
+    <header>
+      <div class="logo">
+        <span class="logo-icon">◉</span>
+        <span class="logo-text">PollWave</span>
+      </div>
+      <p class="tagline">Create polls. Gather opinions. See results live.</p>
+    </header>
+
+    <main>
+      <!-- Create Poll Section -->
+      <section class="create-section">
+        <div class="section-label">NEW POLL</div>
+        <h2>Ask Something</h2>
+
+        <div class="create-card">
+          <div class="field-group">
+            <label for="questionInput">Your Question</label>
+            <input
+              type="text"
+              id="questionInput"
+              placeholder="What do you want to know?"
+              maxlength="200"
+            />
+          </div>
+
+          <div class="options-area">
+            <label>Options <span class="hint">(2–4 options)</span></label>
+            <div id="optionsList">
+              <div class="option-row">
+                <span class="opt-num">A</span>
+                <input type="text" class="option-input" placeholder="Option A" maxlength="100" />
+              </div>
+              <div class="option-row">
+                <span class="opt-num">B</span>
+                <input type="text" class="option-input" placeholder="Option B" maxlength="100" />
+              </div>
+            </div>
+            <div class="option-controls">
+              <button id="addOptionBtn" class="btn-ghost">＋ Add Option</button>
+              <button id="removeOptionBtn" class="btn-ghost danger">− Remove</button>
+            </div>
+          </div>
+
+          <button id="createPollBtn" class="btn-primary">Launch Poll →</button>
+          <div id="createError" class="error-msg"></div>
+        </div>
+      </section>
+
+      <!-- Polls List Section -->
+      <section class="polls-section">
+        <div class="section-label">LIVE POLLS</div>
+        <h2>All Polls</h2>
+        <div id="pollsContainer">
+          <div class="empty-state">
+            <span class="empty-icon">◎</span>
+            <p>No polls yet. Create your first one!</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Toast notification -->
+    <div id="toast" class="toast"></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
